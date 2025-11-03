@@ -1,0 +1,187 @@
+import type { Crypto, CryptoData, PriceHistoryPoint } from './types';
+import { BitcoinIcon, EthereumIcon, RippleIcon, SolanaIcon, StellarIcon, CardanoIcon, ChainlinkIcon, LitecoinIcon, PolygonIcon, UniswapIcon } from './components/icons';
+
+export const CRYPTOCURRENCIES: Crypto[] = [
+  { id: 'bitcoin', name: 'Bitcoin', symbol: 'BTC', icon: BitcoinIcon },
+  { id: 'ethereum', name: 'Ethereum', symbol: 'ETH', icon: EthereumIcon },
+  { id: 'ripple', name: 'XRP (Ripple)', symbol: 'XRP', icon: RippleIcon },
+  { id: 'solana', name: 'Solana', symbol: 'SOL', icon: SolanaIcon },
+  { id: 'stellar', name: 'Stellar', symbol: 'XLM', icon: StellarIcon },
+  { id: 'cardano', name: 'Cardano', symbol: 'ADA', icon: CardanoIcon },
+  { id: 'chainlink', name: 'Chainlink', symbol: 'LINK', icon: ChainlinkIcon },
+  { id: 'litecoin', name: 'Litecoin', symbol: 'LTC', icon: LitecoinIcon },
+  { id: 'matic-network', name: 'Polygon', symbol: 'MATIC', icon: PolygonIcon },
+  { id: 'uniswap', name: 'Uniswap', symbol: 'UNI', icon: UniswapIcon },
+];
+
+export const TIME_RANGES: { label: string; days: number | 'max' }[] = [
+  { label: '7D', days: 7 },
+  { label: '1M', days: 30 },
+  { label: '3M', days: 90 },
+  { label: '6M', days: 180 },
+  { label: '1Y', days: 365 },
+  { label: 'All', days: 'max' },
+];
+
+const generatePriceHistory = (basePrice: number): PriceHistoryPoint[] => {
+    const now = new Date();
+    return Array.from({ length: 30 }, (_, i) => {
+        const date = new Date(now);
+        date.setDate(now.getDate() - (29 - i));
+        const close = basePrice + (Math.random() - 0.5) * (basePrice * 0.1) * Math.sqrt(i + 1);
+        const open = close * (1 + (Math.random() - 0.5) * 0.02);
+        const high = Math.max(open, close) * (1 + Math.random() * 0.015);
+        const low = Math.min(open, close) * (1 - Math.random() * 0.015);
+
+        return {
+            time: Math.floor(date.getTime() / 1000),
+            close: close,
+            open: open,
+            high: high,
+            low: low,
+        };
+    });
+};
+
+export const MOCK_CRYPTO_DATA: { [key: string]: CryptoData } = {
+    'bitcoin': {
+        id: 'bitcoin',
+        name: 'Bitcoin',
+        symbol: 'BTC',
+        price: 68123.45,
+        change24h: 2.5,
+        change7d: 5.1,
+        change30d: 12.3,
+        change1y: 110.8,
+        marketCap: 1340000000000,
+        volume24h: 45000000000,
+        priceHistory: generatePriceHistory(68000),
+        icon: BitcoinIcon,
+    },
+    'ethereum': {
+        id: 'ethereum',
+        name: 'Ethereum',
+        symbol: 'ETH',
+        price: 3567.89,
+        change24h: -1.2,
+        change7d: 2.8,
+        change30d: 18.5,
+        change1y: 85.2,
+        marketCap: 428000000000,
+        volume24h: 22000000000,
+        priceHistory: generatePriceHistory(3500),
+        icon: EthereumIcon,
+    },
+    'ripple': {
+        id: 'ripple',
+        name: 'XRP (Ripple)',
+        symbol: 'XRP',
+        price: 0.523,
+        change24h: 0.8,
+        change7d: -3.4,
+        change30d: 1.2,
+        change1y: 5.6,
+        marketCap: 28000000000,
+        volume24h: 1500000000,
+        priceHistory: generatePriceHistory(0.5),
+        icon: RippleIcon,
+    },
+    'solana': {
+        id: 'solana',
+        name: 'Solana',
+        symbol: 'SOL',
+        price: 150.75,
+        change24h: 5.1,
+        change7d: 15.2,
+        change30d: 25.8,
+        change1y: 350.1,
+        marketCap: 69000000000,
+        volume24h: 3200000000,
+        priceHistory: generatePriceHistory(150),
+        icon: SolanaIcon,
+    },
+    'stellar': {
+        id: 'stellar',
+        name: 'Stellar',
+        symbol: 'XLM',
+        price: 0.11,
+        change24h: -0.5,
+        change7d: -1.1,
+        change30d: -5.3,
+        change1y: 12.4,
+        marketCap: 3200000000,
+        volume24h: 250000000,
+        priceHistory: generatePriceHistory(0.1),
+        icon: StellarIcon,
+    },
+    'cardano': {
+        id: 'cardano',
+        name: 'Cardano',
+        symbol: 'ADA',
+        price: 0.45,
+        change24h: 1.5,
+        change7d: -2.0,
+        change30d: 8.7,
+        change1y: 45.9,
+        marketCap: 16000000000,
+        volume24h: 500000000,
+        priceHistory: generatePriceHistory(0.45),
+        icon: CardanoIcon,
+    },
+    'chainlink': {
+        id: 'chainlink',
+        name: 'Chainlink',
+        symbol: 'LINK',
+        price: 18.50,
+        change24h: 3.2,
+        change7d: 8.1,
+        change30d: 22.4,
+        change1y: 150.3,
+        marketCap: 11000000000,
+        volume24h: 600000000,
+        priceHistory: generatePriceHistory(18.50),
+        icon: ChainlinkIcon,
+    },
+    'litecoin': {
+        id: 'litecoin',
+        name: 'Litecoin',
+        symbol: 'LTC',
+        price: 85.20,
+        change24h: 0.5,
+        change7d: 1.3,
+        change30d: 4.6,
+        change1y: 20.7,
+        marketCap: 6000000000,
+        volume24h: 400000000,
+        priceHistory: generatePriceHistory(85.20),
+        icon: LitecoinIcon,
+    },
+    'matic-network': {
+        id: 'matic-network',
+        name: 'Polygon',
+        symbol: 'MATIC',
+        price: 0.72,
+        change24h: -2.1,
+        change7d: -4.5,
+        change30d: 1.9,
+        change1y: 33.8,
+        marketCap: 7000000000,
+        volume24h: 300000000,
+        priceHistory: generatePriceHistory(0.72),
+        icon: PolygonIcon,
+    },
+    'uniswap': {
+        id: 'uniswap',
+        name: 'Uniswap',
+        symbol: 'UNI',
+        price: 10.50,
+        change24h: 4.8,
+        change7d: 11.2,
+        change30d: 30.1,
+        change1y: 95.5,
+        marketCap: 8000000000,
+        volume24h: 200000000,
+        priceHistory: generatePriceHistory(10.50),
+        icon: UniswapIcon,
+    },
+};

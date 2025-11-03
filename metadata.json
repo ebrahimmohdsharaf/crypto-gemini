@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Crypto AI Analyst",
+  "description": "An AI-powered application that provides real-time analysis and suggestions for various cryptocurrencies. It uses Gemini to generate short-term and long-term outlooks based on market data.",
+  "requestFramePermissions": []
+}
